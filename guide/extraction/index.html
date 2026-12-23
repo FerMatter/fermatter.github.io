@@ -96,51 +96,51 @@
 <h2 id="ignore-tables">Ignore tables</h2>
 <p>In <strong>Settings → Extraction</strong>, toggle <strong>Ignore math in tables</strong> and click <strong>Apply and rescan</strong>.</p>
 <p>The default is off. These settings affect Library cards, not source files or the full paper PDF.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Format</th><th>Excluded containers</th></tr></thead><tbody><tr><td><strong>LaTeX</strong></td><td><code>table</code>, <code>table*</code>, <code>tabular</code>, <code>tabular*</code>, <code>tabularx</code>, <code>longtable</code> environments</td></tr><tr><td><strong>Typst</strong></td><td><code>table(...)</code> function calls and their contents</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Excluded containers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LaTeX</strong></td>
+<td><code>table</code>, <code>table*</code>, <code>tabular</code>, <code>tabular*</code>, <code>tabularx</code>, <code>longtable</code> environments</td>
+</tr>
+<tr>
+<td><strong>Typst</strong></td>
+<td><code>table(...)</code> function calls and their contents</td>
+</tr>
+</tbody>
+</table>
 <p>Existing presentation variants are preserved. Disabling this filter restores original cards.</p>
 <p><span id="customize-exclusions"></span></p>
 <h2 id="custom-exclusions">Custom exclusions</h2>
 <p>Edit <code>extraction.json</code> directly via <strong>Edit JSON</strong> in settings:</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"schemaVersion"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"kind"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">mathlidelux.extraction</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"ignoreMathInTables"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"excludedLatexEnvironments"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">results</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">tabu</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"excludedTypstFunctions"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">grid</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">paper.results</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;schemaVersion&#x22;: 1,  &#x22;kind&#x22;: &#x22;mathlidelux.extraction&#x22;,  &#x22;ignoreMathInTables&#x22;: true,  &#x22;excludedLatexEnvironments&#x22;: [&#x22;results&#x22;, &#x22;tabu&#x22;],  &#x22;excludedTypstFunctions&#x22;: [&#x22;grid&#x22;, &#x22;paper.results&#x22;]}"><div></div></button></div></figure></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td><code>ignoreMathInTables</code></td><td>Toggles default table exclusions</td></tr><tr><td><code>excludedLatexEnvironments</code></td><td>Environment names to omit (matches <code>\begin{name}...\end{name}</code>)</td></tr><tr><td><code>excludedTypstFunctions</code></td><td>Function identifiers to omit (e.g. <code>grid</code>, <code>module.func</code>)</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ignoreMathInTables</code></td>
+<td>Toggles default table exclusions</td>
+</tr>
+<tr>
+<td><code>excludedLatexEnvironments</code></td>
+<td>Environment names to omit (matches <code>\begin{name}...\end{name}</code>)</td>
+</tr>
+<tr>
+<td><code>excludedTypstFunctions</code></td>
+<td>Function identifiers to omit (e.g. <code>grid</code>, <code>module.func</code>)</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li>Environment and function names are exact and case-sensitive.</li>
 <li>Omit prefixes like <code>\begin</code> or <code>#</code>.</li>
